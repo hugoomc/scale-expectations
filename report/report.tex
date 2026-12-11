@@ -1,0 +1,228 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\usepackage{booktabs}
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\title{Scale Expectations}
+\subtitle{Can a trained athlete gain muscle without gaining fat? One month of my own data}
+
+\author{Hugo Mart\'inez}
+\affiliation{%
+  \institution{Universitat Pompeu Fabra}
+  \city{Barcelona}
+  \country{Spain}}
+\email{hugo.martinez02@estudiant.upf.edu}
+
+\begin{abstract}
+I tracked my body weight, tape measurements, gym strength and two
+bioimpedance tests during November 2026, the first month of a diet set
+by a nutritionist. My weight stayed almost flat (+0.08\,kg/week), my
+strength went up by about 5.6\% and my upper-body measurements grew
+slightly, but my body fat did not go down. The two body-composition
+tests also disagree with the scale, which shows that one month of data
+is not enough to measure a change this small.
+\end{abstract}
+
+\maketitle
+
+\section{Goals}
+I have played football all my life, and this season I play at a fairly
+competitive level: three training sessions a week plus a match. On top
+of that I have been going to the gym 4--5 days a week for about four
+years. I am naturally thin and it has always been hard for me to gain
+weight. In my last bulk I went from about 62 to 72\,kg in four months,
+and afterwards I came back down to about 67\,kg. I also feel stuck on
+several exercises. This year I wanted to do things differently, so I
+went to a nutritionist, who gave me a diet to build muscle while
+staying lean and adapted it to my gym and football days.
+
+A common belief in the gym is that losing fat and gaining muscle at
+the same time (\emph{body recomposition}) only works for beginners. My
+question was whether it can also happen to someone like me, who has
+been training for years. In practice: during the first month of the
+diet, does my weight stay stable while strength and muscle go up and
+fat goes down? The answer matters to me because it decides what I do
+next: keep this ``slow'' approach, or go back to separate bulking and
+cutting phases.
+
+\section{Methods}
+\textbf{Data collection.} I collected four small datasets between
+2 and 28 November 2026. (1)~\emph{Weigh-ins}: 12 morning readings,
+three per week (Monday, Wednesday and Saturday), on the same scale and
+before eating. (2)~\emph{Tape measurements} of arm, chest and shoulders
+at the start and at the end of the month. (3)~\emph{Gym}: the first
+working set of two exercises that I do every week, incline dumbbell
+press and lat pulldown, also at the start and at the end. (4)~\emph{Body
+composition}: two bioimpedance tests done by my nutritionist (weight,
+body fat \%, BMI and muscle mass). I also wrote general notes about my
+routine: about 8\,h of sleep on normal days and about 7\,h after
+matches. I did not wear any watch or fitness tracker. An important detail
+for the rest of the report: I did not keep the raw scale readings. When
+I wrote the log, I rounded and tidied the values to make them look
+``clean'', so the weight series is an approximation of what the scale
+showed, not the raw output.
+
+\textbf{Processing.} All data is stored as CSV files and analysed with
+one Python script (pandas, SciPy, Matplotlib). I created derived
+features to make different measures comparable: estimated one-rep max
+with the Epley formula, $\mathit{e1RM}=\mathit{load}\,(1+\mathit{reps}/30)$,
+so that ``same weight, more reps'' becomes one number; fat mass
+($\mathit{weight}\times\mathit{fat}\%$); and relative change from start
+to end of the month for every indicator. For the weight series, which
+is noisy, I used two time-series tools from the course: a centred
+moving average over three readings (one week) and a linear trend
+fitted by least squares. I then looked at the residuals around the
+trend grouped by weekday, fitted a second regression with the weekday
+as an extra variable (a weekly seasonal component), and checked for
+outliers with $z$-scores (threshold $|z|>2$). Finally, I checked whether the body-composition
+results are consistent with the scale by adding up the change in fat
+mass and muscle mass and comparing it with the change in weight.
+
+\section{Results}
+\textbf{Weight: almost flat, with a weekly pattern.}
+Figure~\ref{fig:weight} shows the 12 weigh-ins. My weight moved
+between 67.4 and 68.0\,kg (mean 67.68\,kg, SD 0.17\,kg). The linear
+trend is $+0.08$\,kg per week, about $+0.33$\,kg over the four weeks
+($R^2=0.32$, $p=0.056$). Averaging by week makes the trend clearer
+(67.53, 67.63, 67.73 and 67.83\,kg), which shows why a single weigh-in
+says very little. No reading was an outlier (maximum $|z|=1.81$).
+
+The variation around the trend follows the day of the week: Saturday
+was the lowest reading of every week (0.16\,kg below the trend),
+Wednesday the highest (0.17\,kg above) and Monday was on the trend. In
+my notes I wrote that after matches I sleep less and weigh slightly
+less the next morning, which could explain part of this, but I did not
+record the exact match dates, so I cannot test it.
+
+\textbf{A data-quality warning from my own log.} When I added the
+weekday to the regression, the model explained my weight log
+\emph{perfectly}: a trend of exactly $+0.10$\,kg/week plus a fixed
+offset per weekday gives $R^2=1.00$ and zero residual error. Real
+morning weights always have irregular noise from water, food and
+sleep, so this cannot be what the scale showed day by day. It is the
+result of how I recorded the data: by rounding and ``cleaning'' the
+values when I wrote them down, I removed the noise and turned them into
+a regular pattern. This was the most surprising result of the project
+for me, because the analysis detected something about my data
+collection, not about my body. In practice it means I can trust the
+general direction of my weight (roughly stable, slowly up) but not the
+exact size of the trend or of the weekday effect.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_weight.pdf}
+  \caption{Morning weigh-ins in November 2026. Saturday readings
+  (squares) are the lowest of every week; the moving average and the
+  linear trend show a slow increase of about 0.08\,kg/week. The values
+  were rounded by hand (see text).}
+  \Description{Line chart of body weight from 2 to 28 November,
+  oscillating between 67.4 and 68.0 kg with a slowly rising trend.}
+  \label{fig:weight}
+\end{figure}
+
+\textbf{Strength and measurements: small but consistent gains.}
+Figure~\ref{fig:changes} puts all indicators on the same scale. The
+clearest change is strength: on both exercises I did two more
+repetitions with the same weight, which means an estimated 1RM increase
+of $+5.6\%$ on incline dumbbell press (45.0 to 47.5\,kg) and $+5.7\%$
+on lat pulldown (99.2 to 104.8\,kg). The tape measurements also went
+up, but less: chest $+1.0$\,cm, shoulders $+0.5$\,cm and arm
+$+0.3$\,cm. All three are positive and they are in the muscles I train
+in those two exercises, so they point in the same direction as the
+strength data. However, a few millimetres is very close to the error
+of measuring with a tape, so on their own they are weak evidence.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_changes.pdf}
+  \caption{Relative change of every indicator from the start to the
+  end of November. Strength (estimated 1RM) improved far more than
+  body weight or any measurement.}
+  \Description{Horizontal bar chart: body weight +0.3\%, fat mass
+  +3.2\%, muscle mass +2.3\%, arm +0.8\%, chest +1.0\%, shoulders
+  +0.4\%, incline press +5.6\%, lat pulldown +5.7\%.}
+  \label{fig:changes}
+\end{figure}
+
+\textbf{Body composition: the measurements do not add up.}
+Table~\ref{tab:comp} shows the two tests from my nutritionist. Muscle
+mass went up by 0.8\,kg, but body fat did not go down: it went from
+7.0\% to 7.2\%, which is $+0.15$\,kg of fat. Fat and muscle together
+add up to $+0.95$\,kg, while the scale only changed by $+0.2$\,kg. That
+means 0.75\,kg is missing, more than the actual change I was trying to
+measure. Bioimpedance estimates body composition from the body's
+electrical resistance, which depends a lot on how hydrated you are, so
+changes in water or glycogen can easily look like ``muscle'' or ``fat''.
+My conclusion is that a 0.2-point change in body fat and a 0.8\,kg
+change in muscle are within the noise of this method, and I should not
+take them as exact numbers.
+
+\begin{table}[t]
+  \caption{Bioimpedance tests by my nutritionist. Fat mass is
+  derived from weight and body-fat \%.}
+  \label{tab:comp}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+     & Start & End & Change \\
+    \midrule
+    Weight (kg)        & 67.50 & 67.70 & $+0.20$ \\
+    Body fat (\%)      & 7.0   & 7.2   & $+0.2$ \\
+    Fat mass (kg)      & 4.73  & 4.87  & $+0.15$ \\
+    Muscle mass (kg)   & 35.2  & 36.0  & $+0.80$ \\
+    BMI (kg/m$^2$)     & 21.4  & 21.5  & $+0.1$ \\
+    \midrule
+    Fat + muscle change (kg) & & & $+0.95$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{So, did I recompose?} Not exactly. The evidence that I gained
+some muscle is reasonable, because three independent sources agree:
+strength (+5.6\%), upper-body measurements (all positive) and the
+bioimpedance muscle estimate. The evidence that I lost fat is not
+there: fat stayed the same or went up very slightly. What the data
+describes is better called a slow \emph{lean gain}: about 0.3\,kg in a
+month, with strength going up and no visible increase in fat. This is
+not surprising, because at around 7\% body fat I have very little fat
+to lose in the first place.
+
+\section{Conclusions}
+The main thing I learned is that the change I was looking for is
+smaller than the noise of my own measurements. The day of the week
+moves my weight more than a whole month of diet, and the bioimpedance
+tests disagree with the scale by more than the real change. I also
+learned that how you record data matters as much as how you analyse it:
+by tidying my weigh-ins to make them look nicer, I actually destroyed
+part of the information, and the regression showed it immediately. Strength
+was the most useful signal, because ``two more reps with the same
+weight'' is easy to measure and hard to fake. Techniques we saw in
+class, like smoothing a time series or using $z$-scores and residuals,
+were what allowed me to separate the trend from the noise; without
+them I would have read every weigh-in as good or bad news.
+
+Personally, the result is good news. After years of feeling stuck in
+the gym, I got stronger in one month without gaining fat, just by
+following the diet, so I will keep it. If I repeated this project, I
+would write down exactly what the scale shows, without rounding or
+correcting anything, weigh myself on the same weekday (or use weekly averages), add
+a waist measurement, write down the exact match dates, and keep
+collecting data for at least three months, because one month is too
+short to answer the recomposition question for someone who has been
+training for years.
+
+\section*{Generative AI statement}
+I used Claude (Anthropic), a generative AI assistant, in this project.
+It helped me turn my research question into a concrete data
+collection plan for the concept note, write the Python analysis script
+and the figures, and produce a first draft of this report in the ACM
+template, which I then reviewed and edited. All the data was collected
+by me, and the AI did not create or change any data values.
+
+\section*{Repository}
+Code and data:\\ \url{https://github.com/USERNAME/scale-expectations}
+
+\end{document}

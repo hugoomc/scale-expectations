@@ -1,0 +1,46 @@
+== Weigh-ins ==
+n = 12, period 2026-11-02 to 2026-11-28
+mean = 67.68 kg, sd = 0.17 kg, range = 67.4-68.0 kg
+linear trend = +0.082 kg/week (+0.33 kg over 4 weeks), R^2 = 0.32, p = 0.056
+residual sd around trend = 0.14 kg
+max |z| = 1.81 (no reading beyond |z| > 2 -> no outliers)
+mean residual by weekday:
+   Monday    -0.01 kg
+   Wednesday +0.17 kg
+   Saturday  -0.16 kg
+weekly means: W1=67.53, W2=67.63, W3=67.73, W4=67.83
+trend only:            slope = +0.082 +/- 0.038 kg/week, p = 0.056, R^2 = 0.32, residual sd = 0.152 kg
+trend + weekday terms: slope = +0.100 +/- 0.000 kg/week, R^2 = 1.000, residual sd = 0.000 kg
+   weekday effects vs Monday: Wednesday +0.17 kg, Saturday -0.17 kg
+   WARNING: trend + weekday explains the log exactly (residual sd ~ 0).
+   Real scale readings always have irregular noise, so this weight log was
+   rounded/tidied by hand when it was written down and is treated as approximate.
+
+== Strength (Epley estimated 1RM) ==
+incline_dumbbell_press: 45.0 -> 47.5 kg (+5.6 %)
+lat_pulldown: 99.2 -> 104.8 kg (+5.7 %)
+
+== Tape measurements ==
+arm_cm: 38.0 -> 38.3 cm (+0.3 cm, +0.8 %)
+chest_cm: 102.0 -> 103.0 cm (+1.0 cm, +1.0 %)
+shoulders_cm: 115.0 -> 115.5 cm (+0.5 cm, +0.4 %)
+
+== Body composition (nutritionist, bioimpedance) ==
+                weight_kg  body_fat_pct   bmi  muscle_mass_kg  fat_mass_kg  fat_free_mass_kg
+timepoint                                                                                   
+start_of_month       67.5           7.0  21.4            35.2         4.72             62.78
+end_of_month         67.7           7.2  21.5            36.0         4.87             62.83
+change in fat mass   = +0.15 kg
+change in muscle     = +0.80 kg
+fat + muscle change  = +0.95 kg vs scale change +0.20 kg -> +0.75 kg must come from other components (water, glycogen, gut content) or from measurement error
+
+== Relative change over the month ==
+            indicator  pct   kind
+          Body weight 0.30  scale
+             Fat mass 3.16    fat
+          Muscle mass 2.27 muscle
+                  Arm 0.79   tape
+                Chest 0.98   tape
+            Shoulders 0.43   tape
+Incline DB press e1RM 5.56    gym
+    Lat pulldown e1RM 5.71    gym

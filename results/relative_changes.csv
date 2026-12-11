@@ -1,0 +1,9 @@
+indicator,pct,kind
+Body weight,0.3,scale
+Fat mass,3.16,fat
+Muscle mass,2.27,muscle
+Arm,0.79,tape
+Chest,0.98,tape
+Shoulders,0.43,tape
+Incline DB press e1RM,5.56,gym
+Lat pulldown e1RM,5.71,gym
